@@ -14,7 +14,10 @@ function go(n, focus) {
   prev.disabled = step === 0;
   prev.textContent = step ? '← ' + name(step - 1) : '이전';
   next.textContent = step < tabs.length - 1 ? name(step + 1) + ' →' : '처음부터 보기';
-  if (focus) tabs[step].focus();
+  // 휴대폰에서는 단계가 가로로 이어지므로 고른 단계가 가운데 보이게 한다
+  const rail = tabs[step].closest('ol'), item = tabs[step].parentElement;
+  rail.scrollLeft = item.offsetLeft - (rail.clientWidth - item.offsetWidth) / 2;
+  if (focus) tabs[step].focus({preventScroll: true});
 }
 tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
 page.querySelector('[role=tablist]').addEventListener('keydown', e => {
