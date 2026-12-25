@@ -387,10 +387,8 @@ html[data-theme="dark"] .skip:focus{background:#192430}
 <tr><th scope="row">developer</th><td>Unity 기능을 구현하고, 버그는 원인을 찾아 고칩니다. 모델과 소리를 게임에 넣고 PR을 올립니다.</td></tr>
 <tr><th scope="row">artist</th><td>벽시계나 약통처럼 움직이지 않는 소품을 Blender로 만듭니다.</td></tr>
 <tr><th scope="row">game-designer</th><td>제가 정한 내용을 기획 문서와 표로 옮깁니다.</td></tr>
-<tr><th scope="row">balance-analyst</th><td>이동 속도나 추격 거리 같은 수치와 근거를 정리합니다.</td></tr>
 <tr><th scope="row">unity-reviewer</th><td>코드를 읽고 성능과 구조를 검토합니다. 파일은 고치지 않습니다.</td></tr>
 </tbody></table>
-<p class="ai-note">버그를 정리하던 qa 에이전트는 12월 25일에 없앴습니다. 지금은 빌드 검사가 버그를 시트에 직접 등록합니다.</p>
 <h4>꼭 지켜야 하는 규칙은 자동으로 막습니다</h4>
 <table class="ai-agents ai-guard"><tbody>
 <tr><th scope="row">맡지 않은 파일</th><td>에이전트가 다른 에이전트의 파일을 편집하려고 하면, 저장하기 전에 막고 담당 에이전트를 알려 줍니다.</td></tr>
@@ -572,7 +570,7 @@ const projectPriority=['orbital','maple','nomorepotion','dark','team','dnf','cha
 projects.sort((a,b)=>projectPriority.indexOf(a.id)-projectPriority.indexOf(b.id));
 const icon=n=>`<svg aria-hidden="true"><use href="#${['projects','resume','videos'].includes(n) ? 'icon-'+n : n}"/></svg>`;
 const documents = {
-  full: {file:'WangHyesung_Portfolio.pdf?v=ai-1225d',name:'왕혜성_포트폴리오.pdf',label:'전체 포트폴리오'},
+  full: {file:'WangHyesung_Portfolio.pdf?v=ai-1225e',name:'왕혜성_포트폴리오.pdf',label:'전체 포트폴리오'},
   cs: {file:'Portfolio_CSharp.pdf?v=contiguous-array',name:'왕혜성_CSharp_기술문서.pdf',label:'C# 기술 문서'},
   cpp: {file:'Portfolio_CPP.pdf',name:'왕혜성_CPP_기술문서.pdf',label:'C++ 기술 문서'}
 };
