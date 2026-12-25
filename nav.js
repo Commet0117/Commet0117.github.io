@@ -20,18 +20,24 @@ addEventListener('pointerdown', e => {
   if (!e.target.closest('.nav-item')) show(null);
 }, true);
 addEventListener('keydown', () => { pointer = ''; }, true);
-// 메뉴 글자에서 목록으로 비스듬히 내려가도 닫히지 않게, 메뉴 글자 높이부터 목록 끝까지를 안쪽으로 본다
+// 목록에 들어간 뒤에는 목록 박스 밖으로 나가면 바로 닫는다. 메뉴 글자와 목록 사이의 좁은 틈은 되돌아가는 길이라 닫지 않는다
+// 아직 들어가기 전에는 메뉴 글자에서 목록으로 비스듬히 내려가는 길까지 열어 둔다
+let entered = false;
 function inside(item, x, y) {
   const a = item.querySelector('.nav-top').getBoundingClientRect(), b = item.querySelector('.nav-menu').getBoundingClientRect();
-  return x >= Math.min(a.left, b.left) && x <= Math.max(a.right, b.right) && y >= a.top && y <= b.bottom;
+  if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) return entered = true;
+  const [left, right] = entered ? [a.left, a.right] : [Math.min(a.left, b.left), Math.max(a.right, b.right)];
+  return x >= left && x <= right && y >= a.top && y <= b.top;
 }
 addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
-  const open = items.find(i => i.classList.contains('open')), over = items.find(i => i.contains(e.target));
-  if (over === open) return;
+  const open = items.find(i => i.classList.contains('open')), over = items.find(i => i.querySelector('.nav-top').contains(e.target));
+  if (over && over === open) { entered = false; return; }
   // 목록으로 내려가는 길에 옆 메뉴를 스치는 것은 메뉴를 바꾸려는 움직임이 아니다
   if (open && inside(open, e.clientX, e.clientY) && (!over || e.movementY > 0)) return;
+  if (!open && !over) return;
   pointer = 'mouse';
+  entered = false;
   show(over || null);
 });
 document.documentElement.addEventListener('mouseleave', () => { if (pointer !== 'touch') show(null); });
