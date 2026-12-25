@@ -3,13 +3,8 @@
 .topbar .nav .nav-top{display:flex;align-items:center;justify-content:center}
 .topbar .nav .nav-top[aria-current=page]{font-weight:800}
 .nav-menu{position:absolute;z-index:40;top:calc(100% + 8px);left:50%;display:none;width:max-content;min-width:168px;max-height:calc(100vh - 90px);margin:0;padding:6px;overflow-y:auto;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 14px 32px #0a141f2e;transform:translateX(-50%)}
-/* 메뉴 글자와 목록 사이의 빈틈에서 목록이 닫히지 않게 한다 */
-.nav-item.open::after{content:'';position:absolute;top:100%;left:0;width:100%;height:10px}
 .nav-item.open .nav-menu{display:block}
 .topbar .nav .nav-menu a{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:42px;padding:8px 14px;border-radius:4px;color:var(--ink);font-size:15px;font-weight:600;white-space:nowrap}
 .topbar .nav .nav-menu a:is(:hover,:focus-visible){background:var(--mint);color:var(--teal)}
-.nav-item.open .nav-menu li{animation:nav-drop .2s ease-out both;animation-delay:calc(var(--n)*22ms)}
-@keyframes nav-drop{from{opacity:.25;transform:translateY(-12px)}}
 html[data-theme=dark] .nav-menu{background:#18222d;box-shadow:0 14px 32px #0009}
-@media(prefers-reduced-motion:reduce){.nav-item.open .nav-menu li{animation:none}}
 @media print{.nav-menu{display:none!important}}

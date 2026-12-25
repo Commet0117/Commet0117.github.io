@@ -1,9 +1,8 @@
-/* 상단 메뉴 펼치기: 마우스는 올리면, 손가락은 처음 누르면, 키보드는 초점이 오면 펼친다 */
+/* 상단 메뉴 펼치기: 마우스는 올리면 바로 펼치고 목록 밖으로 나가면 닫는다. 손가락은 처음 누르면, 키보드는 초점이 오면 펼친다 */
 (() => {
 const items = [...document.querySelectorAll('.nav-item')].filter(item => item.querySelector('.nav-menu'));
-let timer, pointer = '';
+let pointer = '';
 function show(item) {
-  clearTimeout(timer);
   for (const other of items) {
     other.classList.toggle('open', other === item);
     other.querySelector('.nav-top').setAttribute('aria-expanded', other === item);
@@ -21,17 +20,30 @@ addEventListener('pointerdown', e => {
   if (!e.target.closest('.nav-item')) show(null);
 }, true);
 addEventListener('keydown', () => { pointer = ''; }, true);
+// 메뉴 글자에서 목록으로 비스듬히 내려가도 닫히지 않게, 메뉴 글자 높이부터 목록 끝까지를 안쪽으로 본다
+function inside(item, x, y) {
+  const a = item.querySelector('.nav-top').getBoundingClientRect(), b = item.querySelector('.nav-menu').getBoundingClientRect();
+  return x >= Math.min(a.left, b.left) && x <= Math.max(a.right, b.right) && y >= a.top && y <= b.bottom;
+}
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const open = items.find(i => i.classList.contains('open')), over = items.find(i => i.contains(e.target));
+  if (over === open) return;
+  // 목록으로 내려가는 길에 옆 메뉴를 스치는 것은 메뉴를 바꾸려는 움직임이 아니다
+  if (open && inside(open, e.clientX, e.clientY) && (!over || e.movementY > 0)) return;
+  pointer = 'mouse';
+  show(over || null);
+});
+document.documentElement.addEventListener('mouseleave', () => { if (pointer !== 'touch') show(null); });
 for (const item of items) {
   const top = item.querySelector('.nav-top'), links = [...item.querySelectorAll('.nav-menu a')];
-  item.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(item); });
-  item.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') timer = setTimeout(show, 140, null); });
   item.addEventListener('focusin', e => { if (!pointer && e.target.matches(':focus-visible')) show(item); });
   item.addEventListener('focusout', e => { if (!pointer && !item.contains(e.relatedTarget)) show(null); });
   top.addEventListener('click', e => {
     if (pointer && pointer !== 'mouse' && !item.classList.contains('open')) { e.preventDefault(); show(item); }
     else if (pointer !== 'mouse') show(null);
   });
-  for (const link of links) link.addEventListener('click', () => show(null));
+  for (const link of links) link.addEventListener('click', () => { if (pointer !== 'mouse') show(null); });
   item.addEventListener('keydown', e => {
     const at = links.indexOf(document.activeElement);
     if (e.key === 'Escape') { top.focus(); show(null); }

@@ -28,6 +28,7 @@ html[data-theme="dark"] #ai-dev{--mark:#4a94cb;--alert:#e0693f}
 .ai-prints.two{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
 .ai-prints.two figure:first-child{grid-row:span 2}
 .ai-prints.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}
+.ai-prints.even{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:34px}
 #ai-dev .ai-prints img{width:100%;height:auto}
 #ai-dev .ai-prints.three img{aspect-ratio:16/9;object-fit:cover}
 #ai-dev .ai-prints.three img.fit{object-fit:contain;background:#858589}
@@ -77,7 +78,14 @@ html[data-theme="dark"] .ai-diff ins{color:#7ee2a0}html[data-theme="dark"] .ai-d
 .ai-steps{margin:0;padding:0;list-style:none;font-size:15px}
 .ai-steps li{padding:5px 0;border-top:1px solid var(--line)}
 .ai-steps b{display:inline-block;width:5.2em;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-.ai-vs{margin-top:30px}.ai-vs tbody th{width:110px;font-weight:400;color:var(--muted);white-space:nowrap}
+.ai-check{margin-top:10px;align-items:start}
+.ai-rule th{width:46%;font-weight:700}
+.ai-perf{position:relative;display:grid;gap:12px;padding-bottom:30px;font-size:15px;font-variant-numeric:tabular-nums}
+.ai-perf div{display:grid;grid-template-columns:36px minmax(0,1fr) 62px;gap:10px;align-items:center}
+.ai-perf i{height:14px;width:calc(var(--v)/20*100%);background:var(--mark)}
+.ai-perf b{text-align:right}
+.ai-perf::after{content:'';position:absolute;top:-4px;bottom:24px;left:calc(46px + (100% - 118px)*.875);border-left:2px dashed var(--alert)}
+.ai-perf em{position:absolute;bottom:0;left:calc(46px + (100% - 118px)*.875);transform:translateX(-50%);font-style:normal;font-size:14px;color:var(--alert);white-space:nowrap}
 
 /* 빌드 기록 */
 .ai-cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;max-width:600px}
@@ -123,7 +131,7 @@ article>.ai-two:first-of-type{margin-top:22px}
 @media(max-width:650px){
  #ai-dev h2{font-size:27px;margin-top:22px}#ai-dev h3{font-size:21px}
  .ai-toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ai-prints.two,.ai-two,.ai-pair{grid-template-columns:minmax(0,1fr)}
+ .ai-prints.two,.ai-prints.even,.ai-two,.ai-pair{grid-template-columns:minmax(0,1fr)}
  .ai-prints.two figure:first-child{grid-row:auto}
  .ai-prints.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
  #ai-dev .ai-real img{width:640px;max-width:none}
