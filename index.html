@@ -405,23 +405,22 @@ html[data-theme="dark"] .skip:focus{background:#192430}
 
 <article role="tabpanel" id="ai-p5" aria-labelledby="ai-t5" hidden>
 <h3>PR에 댓글을 달면 AI가 자동으로 고칩니다</h3>
-<p>제 댓글이 달리면 GitHub Actions가 AI를 실행합니다. AI는 댓글을 읽고 코드를 고쳐 같은 PR에 커밋합니다. PR #39에서는 1분 19초가 걸렸습니다.</p>
-<figure class="ai-real" tabindex="0"><img src="media/ai/github-comment.webp" width="886" height="298" loading="lazy" alt="PR 39번에 단 댓글. 달리기중일 때 소리는 부분에서 계속 Update로 확인하지말고 이벤트 방식으로 키를 눌러서 시작할 때, 그리고 끝났을 때로 구분해서 코드를 다시 짜줘. 바로 아래에 AI의 커밋이 있다"></figure>
-<p>댓글 바로 아래 커밋이 AI가 올린 것입니다. 달리는지 매번 확인하던 코드를 지우고, 달리기 시작과 끝에만 실행되도록 바꿨습니다.</p>
-<pre class="ai-diff" tabindex="0" aria-label="PlayerFootstepAudio.cs에서 바뀐 부분"><code><del>-    private void Update()</del>
-<ins>+    private void OnRunningChanged(bool _bRunning)</ins>
-     {
-<del>-        if (SoundManager.m_Instance == null)</del>
-<del>-            return;</del>
-<ins>+        if (_bRunning == true)</ins>
-<ins>+            StartRun();</ins>
-<ins>+        else</ins>
-<ins>+            StopRun();</ins>
-<ins>+    }</ins></code></pre>
+<p>제 댓글이 달리면 GitHub Actions가 AI를 실행합니다. AI는 댓글을 읽고 코드를 고쳐 같은 PR에 커밋합니다. PR #23에서는 1분 38초가 걸렸습니다.</p>
+<figure class="ai-real" tabindex="0"><img src="media/ai/github-comment-23.webp" width="848" height="324" loading="lazy" alt="PR 23번에 단 댓글. 이벤트 오브젝트는 최상위 클래스로 감지만 담당하게 변경하자 다른 기능이랑 다양하게 못 쓸 것 같아. ExecuteEvent를 추상화해서 자식 클래스가 상속받아서 사용하게 하자 EventManager는 Trigger가 동시에 걸릴 수 있으니깐 이벤트마다 우선순위를 두고 우선순위에서 밀린 얘를 나중에 실행시켜주는 구조로 바꾸자. 바로 아래에 AI의 커밋이 있다"></figure>
+<p>댓글 바로 아래 커밋이 AI가 올린 것입니다. 이벤트 구역은 플레이어를 감지해 실행을 요청하기만 하고, 실제 동작은 자식 클래스가 맡습니다. 여러 구역이 겹치면 우선순위가 높은 이벤트부터 실행하고, 나머지는 앞 이벤트가 끝난 뒤 실행합니다.</p>
+<pre class="ai-diff" tabindex="0" aria-label="EventObject.cs에서 바뀐 부분"><code><del>-public sealed class EventObject : MonoBehaviour</del>
+<ins>+public abstract class EventObject : MonoBehaviour</ins>
+ {
+     ...
+<ins>+    public int Priority =&gt; m_iPriority;</ins>
+<ins>+    public abstract bool ExecuteEvent(PlayerLook _refPlayer);</ins>
+     ...
+<del>-        bool bSpawned = EventManager.m_Instance.SpawnClownEvent(...);</del>
+<ins>+        EventManager.m_Instance.Request(this, refPlayer);</ins></code></pre>
 <table class="ai-prs"><caption>댓글로 고친 다른 PR</caption><tbody>
 <tr><td>#17</td><td>손전등 빛 값을 인스펙터에서 미리 설정하게 변경</td><td>1분 11초</td></tr>
-<tr><td>#23</td><td>이벤트 구역은 감지만 맡고, 겹치면 우선순위대로 실행</td><td>1분 38초</td></tr>
 <tr><td>#32</td><td>게임 정지를 제 ECS 프로젝트의 시간 관리 방식으로 변경</td><td>3분 19초</td></tr>
+<tr><td>#39</td><td>달리기 발소리를 매 프레임 확인하지 않고 시작과 끝 이벤트로 재생</td><td>1분 19초</td></tr>
 </tbody></table>
 <p class="ai-note">댓글을 단 때부터 커밋까지 걸린 시간입니다. 클라우드에는 Unity가 없어서 컴파일과 플레이는 제 PC에서 확인합니다.</p>
 </article>
@@ -567,7 +566,7 @@ const projectPriority=['orbital','maple','nomorepotion','dark','team','dnf','cha
 projects.sort((a,b)=>projectPriority.indexOf(a.id)-projectPriority.indexOf(b.id));
 const icon=n=>`<svg aria-hidden="true"><use href="#${['projects','resume','videos'].includes(n) ? 'icon-'+n : n}"/></svg>`;
 const documents = {
-  full: {file:'WangHyesung_Portfolio.pdf?v=ai-1225',name:'왕혜성_포트폴리오.pdf',label:'전체 포트폴리오'},
+  full: {file:'WangHyesung_Portfolio.pdf?v=ai-1225c',name:'왕혜성_포트폴리오.pdf',label:'전체 포트폴리오'},
   cs: {file:'Portfolio_CSharp.pdf?v=contiguous-array',name:'왕혜성_CSharp_기술문서.pdf',label:'C# 기술 문서'},
   cpp: {file:'Portfolio_CPP.pdf',name:'왕혜성_CPP_기술문서.pdf',label:'C++ 기술 문서'}
 };
