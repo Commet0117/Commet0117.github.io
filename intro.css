@@ -1,0 +1,39 @@
+/* 소개: 프로젝트 영상을 이어 붙인 첫 화면. 영상 위에 글을 얹으므로 테마와 관계없이 어둡게 둔다. */
+html{overflow-x:clip}
+.wrap:has(>#top:not([hidden])){padding-bottom:0}
+#top{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(540px,calc(100vh - var(--bar-height)));min-height:max(540px,calc(100dvh - var(--bar-height)));margin:0 calc(50% - 50vw);background:#07090d;color:#fff;word-break:keep-all}
+#top[hidden]{display:none}
+.reel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#top::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#07090df2 0,#07090dc7 30%,#07090d40 62%,#07090d1a 100%);pointer-events:none}
+.reel-copy,.reel-games{position:relative;z-index:2;width:min(1280px,100% - 48px);margin:0 auto}
+.reel-copy h1{margin:0;font-size:clamp(26px,2.7vw,42px);font-weight:800;line-height:1.24;letter-spacing:-.045em}
+.reel-copy h1 span{display:block;color:#a9cbff}
+.reel-copy div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:26px}
+.reel-copy a{min-height:46px;display:inline-flex;align-items:center;padding:0 24px;border-radius:4px;background:#fff;color:#10151d;font-size:16px;font-weight:700;text-decoration:none}
+.reel-copy a:hover{background:#cfe1ff}
+.reel-copy button{min-height:46px;margin-left:auto;padding:0 16px;border:1px solid #ffffff80;border-radius:4px;background:#07090d99;color:#fff;font-size:15px}
+.reel-copy button:hover{background:#ffffff2e}
+.reel-games{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:34px;margin-bottom:26px;padding:0;list-style:none}
+.reel-games a{position:relative;display:block;height:100%;padding:13px 0 6px;color:#fff;line-height:1.4;text-decoration:none}
+.reel-games a::before,.reel-games a::after{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:#ffffff4d}
+.reel-games a::after{background:#a9cbff;transform:scaleX(var(--fill,0));transform-origin:left}
+.reel-games b{display:block;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.reel-games small{display:block;margin-top:2px;font-size:14px;color:#d3dae4}
+.reel-games a:hover b,.reel-games [aria-current] b{color:#a9cbff}
+#top a:focus-visible,#top button:focus-visible{outline:3px solid #a9cbff;outline-offset:3px}
+@media(max-width:1000px){.reel-games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 좁거나 세로로 긴 화면에서는 영상이 잘리지 않게 위에 따로 둔다 */
+@media(max-width:700px),(max-width:1100px) and (max-aspect-ratio:1/1){
+  #top{justify-content:flex-start;min-height:calc(100vh - var(--bar-height))}
+  #top::before{display:none}
+  .reel-video{position:static;height:auto;aspect-ratio:16/9}
+  .reel-copy,.reel-games{width:calc(100% - 36px)}
+  .reel-copy{margin-top:22px}
+  .reel-copy h1{font-size:clamp(19px,5.6vw,38px)}
+  .reel-copy div{gap:10px 18px;margin-top:20px}
+  .reel-copy a{padding:0 18px}
+  .reel-copy{position:static}
+  .reel-copy button{position:absolute;z-index:2;top:calc(56.25vw - 54px);right:10px;min-height:44px;margin:0;background:#07090dcc}
+  .reel-games{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:28px}
+}
+@media print{#top{min-height:0;padding-top:24px;background:#fff;color:#000}.reel-video,#top::before,.reel-copy button{display:none}.reel-copy h1 span,.reel-games a,.reel-games small,.reel-copy a{color:#000}}
