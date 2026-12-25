@@ -30,7 +30,7 @@ function move(n) {
 prev.addEventListener('click', () => move(step - 1));
 next.addEventListener('click', () => move(step + 1));
 
-go(0);
+go(Math.max(0, panels.findIndex(p => '#' + p.id === location.hash)));
 
 // Go: 12월 24일 시트에서 도구가 고른 결과를 줄마다 보여 준다
 const sheet = $('ai-sheet'), goButton = $('ai-go'), goNote = $('ai-go-note');

@@ -9,9 +9,9 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 .topbar .nav {order:0;display:flex;align-items:center;justify-content:center;width:auto;gap:7px}
 .topbar .nav a,.topbar .nav a:nth-child(-n+3) {
   width:auto;min-width:0;min-height:40px;padding:6px 14px;border:0;border-radius:0;
-  border-bottom:2px solid transparent;font-size:16px;white-space:nowrap
+  font-size:16px;white-space:nowrap
 }
-.topbar .nav a:hover,.topbar .nav a[aria-current=location] {border-color:var(--teal);color:var(--teal);background:transparent}
+.topbar .nav a:hover {color:var(--teal);background:transparent}
 .topbar .header-downloads {display:flex;flex:1;flex-wrap:nowrap;gap:9px;width:auto;justify-content:flex-end;align-items:center}
 .topbar .theme-toggle svg {width:18px;height:18px}
 .wrap {padding-top:0;max-width:1328px}
@@ -46,14 +46,6 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 .project-entry .project-study+.project-study {margin-top:8px}
 .project-entry .study-workflow ol {grid-template-columns:repeat(4,minmax(0,1fr))}
 .resume-project .resume-project-main {min-width:0}
-.resume-forward.preview-action {
-  min-height:48px;
-  padding:7px 14px;
-  gap:8px;
-  font-size:1.125rem;
-  line-height:1.35;
-  text-decoration:none;
-}
 #introduction {margin-top:42px}
 @media(max-width:1000px){
   .project-entry .study-workflow ol{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -88,7 +80,7 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 .topbar {gap:16px;min-height:76px}
 .topbar .brand>span:last-child {font-size:15px;letter-spacing:-.02em}
 .topbar .brand small {font-size:13px;letter-spacing:0;margin-top:2px}
-.topbar .nav a[aria-current=page] {border-color:var(--teal);color:var(--teal);background:transparent}
+.topbar .nav a[aria-current=page] {color:var(--teal);background:transparent}
 .topbar .header-downloads>.iconlink,.topbar .header-downloads>.portfolio-download {
   min-height:48px;min-width:78px;padding:6px 10px;gap:6px;font-size:14px;border-radius:4px
 }
