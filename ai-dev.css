@@ -84,12 +84,12 @@ html[data-theme="dark"] .ai-diff ins{color:#7ee2a0}html[data-theme="dark"] .ai-d
 .ai-steps b{display:inline-block;width:5.2em;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
 .ai-check{margin-top:10px;align-items:start}
 .ai-rule th{width:46%;font-weight:700}
-.ai-perf{position:relative;display:grid;gap:12px;padding-bottom:30px;font-size:15px;font-variant-numeric:tabular-nums}
-.ai-perf div{display:grid;grid-template-columns:36px minmax(0,1fr) 62px;gap:10px;align-items:center}
-.ai-perf i{height:14px;width:calc(var(--v)/20*100%);background:var(--mark)}
+.ai-perf{position:relative;display:grid;gap:12px;max-width:390px;padding-bottom:30px;font-size:15px;font-variant-numeric:tabular-nums}
+.ai-perf div{display:grid;grid-template-columns:36px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.ai-perf i{height:14px;width:calc(var(--v)/18.5*100%);background:var(--mark)}
 .ai-perf b{text-align:right}
-.ai-perf::after{content:'';position:absolute;top:-4px;bottom:24px;left:calc(46px + (100% - 118px)*.875);border-left:2px dashed var(--alert)}
-.ai-perf em{position:absolute;bottom:0;left:calc(46px + (100% - 118px)*.875);transform:translateX(-50%);font-style:normal;font-size:14px;color:var(--alert);white-space:nowrap}
+.ai-perf::after{content:'';position:absolute;top:-4px;bottom:24px;left:calc(46px + (100% - 114px)*.946);border-left:2px dashed var(--alert)}
+.ai-perf em{position:absolute;bottom:0;left:calc(46px + (100% - 114px)*.946);transform:translateX(-50%);font-style:normal;font-size:14px;color:var(--alert);white-space:nowrap}
 
 /* 빌드 기록 */
 .ai-cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;max-width:600px}
